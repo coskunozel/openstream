@@ -14,7 +14,7 @@ dependencies:
   media_kit_libs_video: ^1.0.5   # libmpv + FFmpeg'i Windows/Android/iOS için paketler
   http: ^1.2.2
   shared_preferences: ^2.3.2
-  file_picker: ^8.1.2
+  file_selector: ^1.0.3
 
 dev_dependencies:
   flutter_test:
