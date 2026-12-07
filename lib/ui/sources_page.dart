@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 
 import '../services/app_state.dart';
@@ -141,15 +141,11 @@ class SourcesPage extends StatelessWidget {
   }
 
   Future<void> _addFile(BuildContext context) async {
-    final res = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: const ['m3u', 'm3u8', 'json', 'txt'],
-      withData: true,
-    );
-    final f = res?.files.single;
-    if (f == null || f.bytes == null) return;
-    await state.addSource(
-        f.name, 'text', utf8.decode(f.bytes!, allowMalformed: true));
+    // Tüm dosyalar listelenir (Android'de .m3u8 uzantısı filtrelenemediği için).
+    final XFile? f = await openFile();
+    if (f == null) return;
+    final bytes = await f.readAsBytes();
+    await state.addSource(f.name, 'text', utf8.decode(bytes, allowMalformed: true));
   }
 
   Future<bool> _dialog(
